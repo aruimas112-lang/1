@@ -173,7 +173,10 @@ const ShoppingListApp = () => {
                     ? "bg-blue-600 hover:bg-blue-700" 
                     : "bg-gray-700 hover:bg-gray-600"
                 }`}
-                onClick={() => setActiveCategory(category.id)}
+                onClick={() => {
+                  setActiveCategory(category.id);
+                  console.log("Active category set to:", category.id);
+                }}
               >
                 {editingCategory === category.id ? (
                   <Input
