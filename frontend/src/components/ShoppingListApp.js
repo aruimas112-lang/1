@@ -110,6 +110,11 @@ const ShoppingListApp = () => {
     return items.filter(item => item.categoryId === activeCategory);
   };
 
+  const getCategoryColor = (categoryId) => {
+    const category = categories.find(cat => cat.id === categoryId);
+    return category ? category.color : "hsl(150, 65%, 55%)";
+  };
+
   const completedItems = getFilteredItems().filter(item => item.completed);
   const pendingItems = getFilteredItems().filter(item => !item.completed);
 
