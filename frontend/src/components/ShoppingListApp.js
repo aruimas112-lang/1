@@ -303,7 +303,7 @@ const ShoppingListApp = () => {
       </div>
 
       {/* Floating Add Button */}
-      {activeCategory !== "All" && (
+      {activeCategory && activeCategory !== "All" && (
         <Dialog open={showAddItemDialog} onOpenChange={setShowAddItemDialog}>
           <DialogTrigger asChild>
             <Button
