@@ -322,12 +322,12 @@ const ShoppingListApp = () => {
       {activeCategory && activeCategory !== "All" && (
         <Dialog open={showAddItemDialog} onOpenChange={setShowAddItemDialog}>
           <DialogTrigger asChild>
-            <Button
-              className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-blue-600 hover:bg-blue-700 shadow-2xl z-50 flex items-center justify-center"
+            <button
+              className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-blue-600 hover:bg-blue-700 shadow-2xl z-50 flex items-center justify-center transition-all hover:scale-105"
               onClick={() => console.log("Add button clicked")}
             >
               <Plus className="h-8 w-8 text-white" />
-            </Button>
+            </button>
           </DialogTrigger>
           <DialogContent className="bg-gray-800 border-gray-700">
             <DialogHeader>
