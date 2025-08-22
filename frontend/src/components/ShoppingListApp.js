@@ -115,6 +115,10 @@ const ShoppingListApp = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
+      {/* Debug info */}
+      <div className="fixed top-0 left-0 bg-red-600 text-white text-xs p-1 z-50">
+        Active: {activeCategory || 'null'}
+      </div>
       {/* Header */}
       <div className="p-4 border-b border-gray-800">
         <div className="flex items-center justify-between mb-4">
