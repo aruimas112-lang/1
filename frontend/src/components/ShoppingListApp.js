@@ -154,25 +154,23 @@ const ShoppingListApp = () => {
 
         {/* Category Tabs */}
         <div className="flex overflow-x-auto gap-2 pb-2">
-          <Badge
-            variant={activeCategory === "All" ? "default" : "secondary"}
-            className={`cursor-pointer px-4 py-2 whitespace-nowrap ${
+          <button
+            className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
               activeCategory === "All" 
-                ? "bg-blue-600 hover:bg-blue-700" 
-                : "bg-gray-700 hover:bg-gray-600"
+                ? "bg-blue-600 text-white hover:bg-blue-700" 
+                : "bg-gray-700 text-gray-300 hover:bg-gray-600"
             }`}
             onClick={() => setActiveCategory("All")}
           >
             All
-          </Badge>
+          </button>
           {categories.map(category => (
             <div key={category.id} className="flex items-center gap-1">
-              <Badge
-                variant={activeCategory === category.id ? "default" : "secondary"}
-                className={`cursor-pointer px-4 py-2 whitespace-nowrap ${
+              <button
+                className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   activeCategory === category.id 
-                    ? "bg-blue-600 hover:bg-blue-700" 
-                    : "bg-gray-700 hover:bg-gray-600"
+                    ? "bg-blue-600 text-white hover:bg-blue-700" 
+                    : "bg-gray-700 text-gray-300 hover:bg-gray-600"
                 }`}
                 onClick={() => {
                   setActiveCategory(category.id);
@@ -180,9 +178,9 @@ const ShoppingListApp = () => {
                 }}
               >
                 {editingCategory === category.id ? (
-                  <Input
+                  <input
                     defaultValue={category.name}
-                    className="h-6 w-20 text-xs bg-transparent border-none p-0"
+                    className="bg-transparent border-none outline-none text-white w-20"
                     onBlur={(e) => renameCategory(category.id, e.target.value)}
                     onKeyPress={(e) => {
                       if (e.key === 'Enter') {
@@ -194,7 +192,7 @@ const ShoppingListApp = () => {
                 ) : (
                   category.name
                 )}
-              </Badge>
+              </button>
               <div className="flex gap-1">
                 <Button
                   variant="ghost"
